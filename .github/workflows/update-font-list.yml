@@ -9,7 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  update-font-list:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
