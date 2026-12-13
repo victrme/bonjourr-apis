@@ -1,0 +1,19 @@
+info:
+  name: Proxy
+  type: http
+  seq: 3
+  docs: Body must be a plain URL string, no JSON wrapping
+
+http:
+  method: POST
+  url: http://localhost:8787/proxy
+  body:
+    type: text
+    data: https://images.unsplash.com/photo-1506905925346-21bda4d32df4
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

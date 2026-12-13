@@ -1,0 +1,29 @@
+info:
+  name: Auto
+  type: http
+  seq: 1
+  docs: Weather worker, port 8888. provider auto returns simple data
+
+http:
+  method: GET
+  url: http://localhost:8888/weather?provider=auto&lang=en&unit=C&data=simple
+  params:
+    - name: provider
+      value: auto
+      type: query
+    - name: lang
+      value: en
+      type: query
+    - name: unit
+      value: C
+      type: query
+    - name: data
+      value: simple
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

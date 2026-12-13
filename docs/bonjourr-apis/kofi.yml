@@ -1,0 +1,20 @@
+info:
+  name: Kofi
+  type: http
+  seq: 5
+  docs: Also available as /list. Date format YY-MM
+
+http:
+  method: GET
+  url: http://localhost:8787/kofi?date=26-12
+  params:
+    - name: date
+      value: 26-12
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

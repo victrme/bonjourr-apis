@@ -1,0 +1,16 @@
+info:
+  name: Proxy
+  type: http
+  seq: 1
+  docs: Encoded URL in path. Validates content type, max 20 MB
+
+http:
+  method: GET
+  url: http://localhost:8787/backgrounds/proxy/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1506905925346-21bda4d32df4
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

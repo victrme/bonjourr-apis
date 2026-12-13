@@ -1,0 +1,16 @@
+info:
+  name: Unsplash legacy
+  type: http
+  seq: 6
+  docs: Deprecated, restricted to /unsplash/photos/*, raw Unsplash response
+
+http:
+  method: GET
+  url: http://localhost:8787/unsplash/photos/abc123
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

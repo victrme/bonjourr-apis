@@ -1,0 +1,16 @@
+info:
+  name: Videos daylight store
+  type: http
+  seq: 5
+  docs: Fetches daylight videos from Pexels and Pixabay collections and stores them in D1. Can be slow
+
+http:
+  method: GET
+  url: http://localhost:8787/backgrounds/bonjourr/videos/daylight/store
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

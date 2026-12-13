@@ -1,0 +1,22 @@
+info:
+  name: Search
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://localhost:8787/backgrounds/metmuseum/images/search?amount=10&search=1
+  params:
+    - name: amount
+      value: "10"
+      type: query
+    - name: search
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

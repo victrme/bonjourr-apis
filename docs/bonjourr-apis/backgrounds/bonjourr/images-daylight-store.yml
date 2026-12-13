@@ -1,0 +1,16 @@
+info:
+  name: Images daylight store
+  type: http
+  seq: 3
+  docs: Re-fetches all daylight image collections from Unsplash and stores them in D1. Can be slow
+
+http:
+  method: GET
+  url: http://localhost:8787/backgrounds/bonjourr/images/daylight/store
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

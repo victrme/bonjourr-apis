@@ -1,0 +1,25 @@
+info:
+  name: Suggestions
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: http://localhost:8787/suggestions?q=bon&l=en&with=duckduckgo
+  params:
+    - name: q
+      value: bon
+      type: query
+    - name: l
+      value: en
+      type: query
+    - name: with
+      value: duckduckgo
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

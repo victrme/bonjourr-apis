@@ -1,0 +1,32 @@
+info:
+  name: Provider
+  type: http
+  seq: 2
+  docs: Specific provider accuweather or foreca, data all for full response
+
+http:
+  method: GET
+  url: http://localhost:8888/weather?provider=foreca&query=Paris,FR&lang=fr&unit=C&data=all
+  params:
+    - name: provider
+      value: foreca
+      type: query
+    - name: query
+      value: Paris,FR
+      type: query
+    - name: lang
+      value: fr
+      type: query
+    - name: unit
+      value: C
+      type: query
+    - name: data
+      value: all
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

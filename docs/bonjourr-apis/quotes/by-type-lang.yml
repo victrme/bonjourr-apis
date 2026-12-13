@@ -1,0 +1,20 @@
+info:
+  name: By type and lang
+  type: http
+  seq: 3
+  docs: Langs de, en, es, fr, it, nl, pl, ru, sv. Only applies to classic type
+
+http:
+  method: GET
+  url: http://localhost:8787/quotes/classic/fr?amount=20
+  params:
+    - name: amount
+      value: "20"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

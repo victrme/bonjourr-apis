@@ -1,0 +1,20 @@
+info:
+  name: By type
+  type: http
+  seq: 2
+  docs: Types classic, kaamelott, inspirobot, stoic, hitokoto, office
+
+http:
+  method: GET
+  url: http://localhost:8787/quotes/kaamelott?amount=20
+  params:
+    - name: amount
+      value: "20"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,28 @@
+info:
+  name: Search
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://localhost:8787/backgrounds/unsplash/images/search?query=nature&orientation=landscape&w=1920&h=1080
+  params:
+    - name: query
+      value: nature
+      type: query
+    - name: orientation
+      value: landscape
+      type: query
+    - name: w
+      value: "1920"
+      type: query
+    - name: h
+      value: "1080"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

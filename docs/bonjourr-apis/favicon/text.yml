@@ -1,0 +1,16 @@
+info:
+  name: Text
+  type: http
+  seq: 1
+  docs: Returns SVG text favicon. Query is the target URL, appended to path
+
+http:
+  method: GET
+  url: http://localhost:8787/favicon/text/https://wikipedia.org
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,23 @@
+info:
+  name: Geo
+  type: http
+  seq: 3
+  docs: geo param returns list of found locations. Also lat/lon instead of query
+
+http:
+  method: GET
+  url: http://localhost:8888/weather?provider=auto&geo=Paris
+  params:
+    - name: provider
+      value: auto
+      type: query
+    - name: geo
+      value: Paris
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
