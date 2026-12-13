@@ -1,0 +1,19 @@
+info:
+  name: Unsplash collection
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:8787/backgrounds/unsplash/images/collections?query=-SgtEnsyvu0
+  params:
+    - name: query
+      value: -SgtEnsyvu0
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

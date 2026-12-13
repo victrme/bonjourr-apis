@@ -1,0 +1,11 @@
+opencollection: 1.0.0
+
+info:
+  name: bonjourr-apis
+
+request: {}
+bundled: false
+extensions:
+  ignore:
+    - node_modules
+    - .git
