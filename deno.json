@@ -10,8 +10,8 @@
 		"fonts": "deno run --allow-net --allow-write ./services/scripts/update-popular-fonts.ts"
 	},
 	"imports": {
-		"@cloudflare/workers-types": "npm:@cloudflare/workers-types@^4.20250712.0",
-		"@std/expect": "jsr:@std/expect@^1.0.16"
+		"@cloudflare/workers-types": "npm:@cloudflare/workers-types@^5.20261209.1",
+		"@std/expect": "jsr:@std/expect@^1.0.20"
 	},
 	"nodeModulesDir": "auto",
 	"lint": {
@@ -48,7 +48,8 @@
 	"compilerOptions": {
    "lib": [
       "dom",
-      "esnext"
+      "esnext",
+      "deno.ns"
   	]
 	}
 }
