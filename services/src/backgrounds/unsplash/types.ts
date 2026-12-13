@@ -69,3 +69,18 @@ export interface UnsplashImage {
 		}
 	}
 }
+
+/**
+ * When fetching a collection photo,
+ * urls are NOT available
+ */
+export interface UnsplashCollectionPhoto {
+	id: string
+	created_at: string
+	updated_at: string
+	width: number
+	height: number
+	color: string
+	description: string
+	alt_description: string
+}

@@ -1,4 +1,4 @@
-import type { UnsplashImage } from './types.ts'
+import type { UnsplashCollectionPhoto, UnsplashImage } from './types.ts'
 import type { Image } from '../types.ts'
 import type { Env } from '../../index.ts'
 
@@ -26,11 +26,11 @@ export async function getUnsplashPhoto(photo_id: string): Promise<UnsplashImage>
 	return json
 }
 
-export async function getUnsplashCollectionPhoto(collection_id: string, page = 1): Promise<UnsplashImage[]> {
+export async function getUnsplashCollectionPhoto(collection_id: string, page = 1): Promise<UnsplashCollectionPhoto[]> {
 	const path = `https://api.unsplash.com/collections/${collection_id}/photos?per_page=30&page=${page}`
 	const headers = { 'accept-version': 'v1', authorization: `Client-ID ${clientId}` }
 	const resp = await fetch(path, { headers })
-	const json = await resp.json<UnsplashImage[]>()
+	const json = await resp.json<UnsplashCollectionPhoto[]>()
 
 	return json
 }

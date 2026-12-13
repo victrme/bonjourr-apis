@@ -1,8 +1,8 @@
 import { getUnsplashCollectionPhoto, getUnsplashPhoto, initUnsplashAuth } from '../../../unsplash/shared.ts'
 import { unsplashToGeneric } from '../../../unsplash/convert.ts'
 
+import type { UnsplashCollectionPhoto, UnsplashImage } from '../../../unsplash/types.ts'
 import type { CollectionList } from '../../shared.ts'
-import type { UnsplashImage } from '../../../unsplash/types.ts'
 import type { Image } from '../../../types.ts'
 import type { Env } from '../../../../index.ts'
 
@@ -42,7 +42,7 @@ export async function unsplashMetadataStore(env: Env): Promise<CollectionList> {
 			collectionListPhotoIds[name] = []
 
 			for (let page = 1; page < 100; page++) {
-				const photos: UnsplashImage[] = await getUnsplashCollectionPhoto(name, page)
+				const photos: UnsplashCollectionPhoto[] = await getUnsplashCollectionPhoto(name, page)
 				const ids = photos.map((photo) => photo.id)
 
 				collectionListPhotoIds[name].push(...ids)
