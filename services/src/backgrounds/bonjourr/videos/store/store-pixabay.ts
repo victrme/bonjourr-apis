@@ -27,9 +27,7 @@ export async function pixabayMetadataStore(env: Env): Promise<CollectionList> {
 	for (const collection of collections) {
 		result[collection.name] = []
 
-		// 2a. Prepare parallel fetching
-
-		const promises = collection.ids.map(async function (id) {
+		collection.ids.map(async function (id) {
 			const noParams = !id || !env.PIXABAY
 
 			if (noParams) {
@@ -52,18 +50,8 @@ export async function pixabayMetadataStore(env: Env): Promise<CollectionList> {
 			video.urls.medium = `https://medias.bonjourr.fr/videos/pixabay/${id}/160x100.webm`
 			video.urls.small = `https://medias.bonjourr.fr/videos/pixabay/${id}/160x100.webm`
 
-			return video
+			result[collection.name].push(video)
 		})
-
-		// 2b. Fetch from api in parallel
-
-		const videos = await Promise.all(promises)
-
-		for (const video of videos) {
-			if (video) {
-				result[collection.name].push(video)
-			}
-		}
 	}
 
 	return result
