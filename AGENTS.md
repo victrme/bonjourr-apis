@@ -25,7 +25,7 @@ For API route details, see [docs/SERVICES.md](docs/SERVICES.md) and [docs/WEATHE
 | Format | `deno fmt` |
 | Lint | `deno lint` |
 
-CI starts wrangler dev before tests. Locally, run the matching dev server first.
+Local development runs `deno task services` or `deno task weather`. CI pulls upstream changes via git (previously required running wrangler).
 
 ## Project layout
 
