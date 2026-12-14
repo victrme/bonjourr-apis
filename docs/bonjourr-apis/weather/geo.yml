@@ -2,16 +2,19 @@ info:
   name: Geo
   type: http
   seq: 3
-  docs: geo param returns list of found locations. Also lat/lon instead of query
+  docs: Look up matching locations by city.
 
 http:
   method: GET
-  url: http://localhost:8888/weather?provider=auto&geo=Paris
+  url: http://localhost:8888/weather?provider=auto&geo=true&query=Paris
   params:
     - name: provider
       value: auto
       type: query
     - name: geo
+      value: "true"
+      type: query
+    - name: query
       value: Paris
       type: query
   auth: inherit

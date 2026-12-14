@@ -8,17 +8,18 @@ Bonjourr APIs needs both Node and Deno runtimes to work. Node for Cloudflare's w
 - Install [Nodejs](https://nodejs.org/en)
 - Then install [Deno runtime](https://deno.com/)
 - Clone this repository
-- Add a `.dev.vars` file to `/services/` with Unsplash and Pixabay API keys
+- Add a `.dev.vars` file to `/services/` with Unsplash, Pixabay, and Pexels API keys
 - Install development dependencies using Deno with `deno install`
 - Initialize linked submodules with `deno task init`
 - Start a weather dev server with `deno task weather`
-- Same this for services
+- Start a services dev server with `deno task services`
 
 ```yaml
 # .dev.vars
 
 UNSPLASH=string
 PIXABAY=string
+PEXELS=string
 ```
 
 Following these steps, this is what your terminal should look like:
@@ -41,10 +42,10 @@ Following these steps, this is what your terminal should look like:
 # Cloning into '/Users/.../bonjourr-apis/services/src/quotes'...
 # Cloning into '/Users/.../bonjourr-apis/services/src/suggestions'...
 # Cloning into '/Users/.../bonjourr-apis/weather/meteo'...
-# Submodule path 'services/src/favicon': checked out 'e792f99a82fe6c29b8b207fc8abe9aae45106fc6'
-# Submodule path 'services/src/quotes': checked out '3c6715fce8f9036ec2f71b6c9c8433f43848057a'
-# Submodule path 'services/src/suggestions': checked out '6d6a98a6f717a614435eaf3988c777602b7f9f43'
-# Submodule path 'weather/meteo': checked out '9587a5ef557a5156473cce2d6fb92b64432c7815'
+# Submodule path 'services/src/favicon': checked out 'c97c4d14d08db2850d86bcc4d17d0806b62797bf'
+# Submodule path 'services/src/quotes': checked out '6739fcbf34a7b2396a1dceaa7b9f5240de6b649f'
+# Submodule path 'services/src/suggestions': checked out '97b2e286e0e0b33b9f3d93a01c5fba87dfbd3f9f'
+# Submodule path 'weather/meteo': checked out '1c5322f4c915957b733c3047e9024b0a99dccb62'
 
 > deno task services
 
@@ -53,10 +54,13 @@ Following these steps, this is what your terminal should look like:
 # Your worker has access to the following bindings:
 # - Vars:
 #  - UNSPLASH: "(hidden)"
-#  - UNSPLASH: "(hidden)"
+#  - PIXABAY: "(hidden)"
+#  - PEXELS: "(hidden)"
+# 
 # ⎔ Starting local server...
 # [wrangler:inf] Ready on http://[IP_ADDRESS]:8787
 
+# In a separate terminal:
 > deno task weather
 
 # npx wrangler dev --cwd weather
@@ -84,7 +88,7 @@ To deploy a new update:
 
 > git submodule update --remote
 
-# Chemin de sous-module 'src/apis/favicon' : '10f7fd5d8a714f358080b917c74c91b859ce3a88' extrait
+# Chemin de sous-module 'services/src/favicon' : '10f7fd5d8a714f358080b917c74c91b859ce3a88' extrait
 ```
 
 ## Deploy
@@ -94,7 +98,7 @@ To deploy a new update:
 Add repository secrets for Github Action in
 [Settings > Secrets and Variables > Actions](https://github.com/victrme/bonjourr-apis/settings/secrets/actions):
 
-- `CF_API_TOKEN` (the single api token for all accounts that you forgot)
+- `CF_API_TOKEN`
 - `CF_MAIN_ACCOUNT_ID`
 - `UNSPLASH`
 - `PIXABAY`

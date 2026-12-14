@@ -145,7 +145,7 @@ Deprecated in favor of `/backgrounds/unsplash/...` endpoints.
 
 Dispatch hub. Subpath matching is done via `string.includes()` so paths can overlap — order matters.
 
-All sub-endpoints return:
+Most backgrounds handlers use the headers below. The media proxy sets its own headers, and the Met Museum filter sets only `Content-Type: application/json`.
 
 ```
 Content-Type: application/json
@@ -373,7 +373,7 @@ Response: JSON array of numbers.
 |  Bonjourr | images |    store    |        |         |
 |  Bonjourr | videos |    store    |        |         |
 |  Bonjourr |  both  |     all     |        |         |
-|  Bonjourr | images |   daylight  |        |    x    |
+|  Bonjourr | images |   daylight  |    x   |    x    |
 |  Bonjourr | videos |   daylight  |        |    x    |
 |           |        |             |        |         |
 |  Unsplash | images |    search   |    x   |    x    |
@@ -384,7 +384,7 @@ Response: JSON array of numbers.
 |           |        |             |        |         |
 | METMuseum | images |    filter   |        |         |
 | METMuseum | images |    search   |    x   |    x    |
-| METMuseum | images |  paintings  |        |    x    |
+| METMuseum | images |  paintings  |    x   |    x    |
 
 
 

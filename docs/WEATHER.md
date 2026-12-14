@@ -7,38 +7,26 @@ This service cleverly transforms weather web pages into a usable (and free!) res
 - Flexible: Easy to update with strong typing and htmlparser2 as basic parser
 - Compatible: Pure typescript using deno and small dependencies means you can install it almost anywhere
 
-## Install
+## Run locally
 
-Deploy a [Cloudflare Worker](https://developers.cloudflare.com/workers/) to start using your own racle-meteo. You do not need any API key.
-Migrating to another cloud provider or your own server will remove the automatic location.
+From the repository root, initialize the submodules with `deno task init`, then start the weather worker with `deno task weather`. It listens on `http://localhost:8888`. In a separate terminal, run `deno task test:weather`.
 
-A slimmed-down version of [htmlparser2 10.0.0](https://github.com/fb55/htmlparser2/) is included. No dependency installation is needed.
-
-```bash
-deno task dev
-# Task dev npx wrangler dev
-# ⎔ Starting local server...
-# [wrangler:inf] Ready on http://localhost:8787
-
-deno task deploy
-# Task deploy npx wrangler deploy
-# Total Upload: 179.64 KiB / gzip: 60.84 KiB
-# Uploaded racle-meteo (25.80 sec)
-
-deno task test
-# ok | 4 passed | 0 failed (3s)
-```
+The worker does not need an API key. Automatic location uses Cloudflare request metadata; when running locally, provide a city or coordinates. See the [README](../README.md#deploy) for deployment.
 
 ## Use
 
-Define a weather provider to start using the API.
+Send a GET request to `/` or `/weather` with a weather provider. To look up locations by city, pass both `geo=true` and `query`:
+
+```text
+http://localhost:8888/weather?provider=auto&geo=true&query=Paris
+```
 
 ### Parameters
 
 | Parameter | Type                                      | Required | Description                                                                                                                                  |
 | --------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | provider  | accuweather, foreca, ~~weathercom~~, auto | required | Choose the weather provider. "Auto" returns "simple" data, specific providers returns all, see "data".                                       |
-| geo       | any                                       | optional | Geo returns a list of found locations.                                                                                                       |
+| geo       | any                                       | optional | Return a list of matching locations. Use `geo=true` with `query` for a city lookup.                                                                                                       |
 | query, q  | string                                    | optional | Matches a location based on your query. Best to use as "City,CountryCode". Adding "query" overrides "lat" & "lon" parameters.                |
 | lat       | string                                    | optional | Location latitude.                                                                                                                           |
 | lon       | string                                    | optional | Location longitude.                                                                                                                          |
